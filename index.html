@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusMind - Aprendizaje Autorregulado</title>
+    <meta name="description" content="Aplicación de estudio basada en ciencia cognitiva para mejorar tu aprendizaje">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Pantalla 1: Onboarding -->
+    <section id="onboarding" class="screen active">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">🌱</div>
+                <h1>FocusMind</h1>
+            </div>
+            <p class="tagline">Tu compañero para el aprendizaje consciente</p>
+
+            <form id="onboarding-form" class="form-card">
+                <div class="form-group">
+                    <label for="name">¿Cómo te llamas?</label>
+                    <input type="text" id="name" name="name" placeholder="Tu nombre" required autocomplete="given-name">
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">¿Cómo prefieres que te llame?</label>
+                    <select id="gender" name="gender" required>
+                        <option value="" disabled selected>Selecciona una opción</option>
+                        <option value="niño">Mi niño</option>
+                        <option value="niña">Mi niña</option>
+                        <option value="neutral">Mi cielo</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="age">¿Cuántos años tienes?</label>
+                    <input type="number" id="age" name="age" min="5" max="100" placeholder="Tu edad" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    <span>Comenzar mi viaje de aprendizaje</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Pantalla 2: Dashboard -->
+    <section id="dashboard" class="screen">
+        <div class="container">
+            <header class="dashboard-header">
+                <h2 class="greeting">Hola <span id="user-name-display"></span>,</h2>
+                <p class="subtitle">vamos a nutrir tu mente hoy.</p>
+            </header>
+
+            <div class="strategy-cards">
+                <article class="strategy-card" data-method="pomodoro">
+                    <div class="card-icon">🍅</div>
+                    <h3>Técnica Pomodoro</h3>
+                    <p>Ciclos estructurados para mantenerte fresco. <strong>25 min de enfoque + 5 min de
+                            descanso.</strong> Ideal para tareas definidas.</p>
+                    <div class="card-check">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                </article>
+
+                <article class="strategy-card" data-method="flowtime">
+                    <div class="card-icon">🌊</div>
+                    <h3>Método Flowtime</h3>
+                    <p>Enfoque profundo sin interrupciones forzadas. <strong>Tú decides cuándo parar</strong> y el
+                        descanso se calcula proporcionalmente. Ideal para creatividad.</p>
+                    <div class="card-check">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                </article>
+            </div>
+
+            <div class="time-selector">
+                <label for="study-goal">Tiempo objetivo de estudio (opcional)</label>
+                <div class="time-input-group">
+                    <input type="number" id="study-goal" min="15" max="480" placeholder="60" value="60">
+                    <span class="time-unit">minutos</span>
+                </div>
+            </div>
+
+            <button id="start-session" class="btn btn-primary" disabled>
+                <span>Iniciar Sesión</span>
+                <span class="btn-icon">→</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Pantalla 3: Sesión de Estudio -->
+    <section id="session" class="screen">
+        <div class="container session-container">
+            <!-- Agente Abuelita -->
+            <div class="agent-message" id="agent-message">
+                <div class="agent-avatar">👵</div>
+                <p class="agent-text" id="agent-text">Cargando mensaje...</p>
+            </div>
+
+            <!-- Timer Display -->
+            <div class="timer-wrapper">
+                <div class="timer-ring">
+                    <svg class="timer-svg" viewBox="0 0 200 200">
+                        <circle class="timer-track" cx="100" cy="100" r="90" />
+                        <circle class="timer-progress" id="timer-progress" cx="100" cy="100" r="90" />
+                    </svg>
+                    <div class="timer-content">
+                        <span class="timer-label" id="timer-label">Enfoque</span>
+                        <span class="timer-display" id="timer-display">25:00</span>
+                        <span class="timer-method" id="timer-method">Pomodoro</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Session Stats -->
+            <div class="session-stats">
+                <div class="stat">
+                    <span class="stat-value" id="cycles-completed">0</span>
+                    <span class="stat-label">Ciclos</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value" id="total-focus-time">0</span>
+                    <span class="stat-label">Min enfocados</span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="session-controls">
+                <button id="btn-pause" class="btn btn-secondary">
+                    <span id="pause-icon">⏸</span>
+                    <span id="pause-text">Pausar</span>
+                </button>
+                <button id="btn-break" class="btn btn-accent" style="display: none;">
+                    <span>☕</span>
+                    <span>Tomar descanso</span>
+                </button>
+                <button id="btn-end" class="btn btn-ghost">
+                    <span>Terminar sesión</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pecesito Easter Egg -->
+    <div id="fish-easter-egg" class="fish-easter-egg" title="🐟">
+        🐟
+    </div>
+
+    <!-- Modal de Dedicatoria -->
+    <div id="dedication-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-icon">💝</div>
+            <p class="modal-text">Esta es una dedicatoria sin nombre.</p>
+            <button id="close-modal" class="btn btn-primary modal-btn">Cerrar</button>
+        </div>
+    </div>
+
+    <!-- Audio para notificaciones suaves -->
+    <audio id="notification-sound" preload="auto">
+        <source
+            src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdHl0Y2Bnd3xtZ2l5hH9xZ2d6h4N2bmp5hYh+dXZ9h4h/eHh/gYB+fn+Af3+Af4CAgICAgICAgICAgICAgICAgH9/f39/f39/gH9/f39/f4B/f3+AgH+Af39/gH9/f3+Af39/gH9/f4B/f3+AgH+Af39/gH9/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f3+Af39/f39/f4CAgH9/f4CAgH9/f4CAgH9/f4CAgH9/f4B/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f3+AgH9/gICAgH9/gICAgH9/f3+Af39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f4B/f39/f39/f39+fn9/fn5/f35+f39+fn9/fn5/f35+f39+fn9/fn5/f35+f39+fn9/fn5/f35/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f39/f38="
+            type="audio/wav">
+    </audio>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
